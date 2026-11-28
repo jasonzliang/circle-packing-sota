@@ -1,4 +1,4 @@
-# sota/ours: our results vs the Packomania records
+# sota/sm-radical-v6-n27: original N=27 solver results vs the Packomania records
 
 Our updated solver's results for **N variable circles in a unit square, maximize
 Σr**, measured against the Packomania `csqv` best-known values in

@@ -17,7 +17,7 @@ SOTA = os.path.dirname(HERE)
 def load(p):
     d = json.load(open(p)); return np.array(d["circles"]), d["sum_radii"]
 
-prev, sp = load(f"{HERE}/prev_value_packing.json")
+prev, sp = load(f"{HERE}/prev_n27_record.json")
 ours, so = load(f"{SOTA}/sota/sm-radical-v6-n27/json/out27.json")
 
 def pairs_axis(C, tol=1.5e-3):

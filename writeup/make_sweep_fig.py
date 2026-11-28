@@ -2,7 +2,7 @@
 """Write-up visual: our solver vs the Packomania records across N=2..100. Reads the repo's own
 committed sweep (sota/sm-radical-v6-n27/comparison.md) and writes writeup/fig2_sweep_gap.png.
 (fig4_prev_vs_new.png is built by make_compare_fig.py.)
-    python3 writeup/make_figs.py"""
+    python3 writeup/make_sweep_fig.py"""
 import os, re
 import numpy as np
 import matplotlib

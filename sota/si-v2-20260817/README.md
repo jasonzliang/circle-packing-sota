@@ -209,7 +209,10 @@ statement than the `# BEATS` counts the runs printed for themselves.
 ## Files
 
 ```
-packs/csqv<n>.pck                17 packings, copied byte-for-byte from the run that found them
+pck/csqv<n>.pck                  17 packings, copied byte-for-byte from the run that found them
+json/out<n>.json                 17 packings in [0, 1]^2 corner-convention JSON format with provenance metadata
+comparison.md                    per-n comparison table against the 2026-08-14 snapshot
+results.csv                      per-n CSV summary of the 17 exported packings
 manifest.json                    per n: Σr, record, both margins, feasibility at tol 0.0 and 1e-9,
                                  min pair slack, min wall slack, min r, pack sha256, and full
                                  provenance (batch, run, commits, iteration, solver_sha)

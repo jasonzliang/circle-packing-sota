@@ -11,13 +11,32 @@ square** (maximize Σr), from https://www.packomania.com/csqv/csqv.html
 - **`history/packomania_csqv_<YYYY-MM-DD>.json`**: **dated snapshots**, one per
   fetch (older ones taken from git history, the authoritative source),
   preserving the historical bar each result was measured against. Snapshots on
-  record: **2026-08-03** (git commit `21e7568`, the original 4-way-verified
-  fetch, N≤100, verified below) and **2026-08-10** (full N=1..1013, live). The
-  `csqv` table is **actively updated**: **43 of the 100 records rose between
-  these two snapshots** (all upward, up to +5.8e-3, e.g. N=50 +3.5e-3, N=54
-  +2.6e-3, N=27 2.685350→2.685979; a few differ only at 1e-12 storage rounding).
-  **15 of our win-N had their bar raised in this window, and we beat the raised
-  Aug-10 values**, so re-fetch before claiming any win.
+  record:
+  - **`2026-08-03`** (`packomania_csqv_2026-08-03.json`, git commit `21e7568`,
+    the original 4-way-verified fetch, N≤100, verified below; baseline for
+    [`../sm-radical-v6-n27/`](../sm-radical-v6-n27/README.md)).
+  - **`2026-08-10`** (`packomania_csqv_2026-08-10.json`, full N=1..1013;
+    baseline for [`../sm-radical-v6-n54/`](../sm-radical-v6-n54/README.md)).
+  - **`2026-08-14`** (`packomania_csqv_2026-08-14.json`, site "Last Update
+    13-Aug-2026", N=1..100; baseline for
+    [`../si-v2-20260817/`](../si-v2-20260817/README.md), also vendored inside
+    that directory).
+  - **`2026-09-27`** (`packomania_csqv_2026-09-27.json`, site "Last Update
+    15-Sep-2026", N=1..1013; baseline for
+    [`../si-v2-20260927/`](../si-v2-20260927/README.md)).
+  - **`2026-10-01`** (`packomania_csqv_2026-10-01.json`, retrieved
+    2026-10-05 10:19 UTC, all 583 posted sizes up to N=10000; baseline for the
+    four `N=101..10000` extension directories
+    [`../si-v2-20261001-n101-200/`](../si-v2-20261001-n101-200/README.md),
+    [`../si-v2-20261001-n201-300/`](../si-v2-20261001-n201-300/README.md),
+    [`../si-v2-20261002-n301-500/`](../si-v2-20261002-n301-500/README.md), and
+    [`../si-v2-20261002-n501-10000/`](../si-v2-20261002-n501-10000/README.md)).
+  The `csqv` table is **actively updated**: **43 of the 100 records rose between
+  the 2026-08-03 and 2026-08-10 snapshots** (all upward, up to +5.8e-3, e.g.
+  N=50 +3.5e-3, N=54 +2.6e-3, N=27 2.685350→2.685979; a few differ only at
+  1e-12 storage rounding). **15 of our n54 win-N had their bar raised in this
+  window, and we beat the raised Aug-10 values**, so re-fetch before claiming
+  any win.
 - **`history/packomania_csqv_<YYYY-MM-DD>.html`**: offline copy of the full
   `csqv` page (records table + author/reference legend + changelog) for each
   snapshot where one was captured. **2026-08-10** is saved

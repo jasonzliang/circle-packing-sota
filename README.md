@@ -79,13 +79,24 @@ experiments](sota/si-v2-20260817/README.md) exceed the **2026-08-14 reference
 snapshot**. That collection includes its own comparison, coordinates, and
 provenance; its count is reported separately from the n54 sweep.
 
-**Portfolio sweep (2026-09-27, in progress):** the best packing per N from a
-24-hour successive-halving sweep of **fifteen SI-v2 solvers** over N = 1..100,
-against the **2026-09-27 reference snapshot**, is maintained in
-[`sota/si-v2-20260927/`](sota/si-v2-20260927/README.md) and updated
-automatically as the sweep runs (every packing re-verified from coordinates at
-zero tolerance before it is committed). The solvers and the sweep tooling are in
+**Portfolio sweep (2026-09-27, N = 1..100):** the best packing per N from the
+multi-round successive-halving sweep of **fifteen SI-v2 solvers** over N = 1..100,
+against the **2026-09-27 reference snapshot**, is in
+[`sota/si-v2-20260927/`](sota/si-v2-20260927/README.md) (**19 wins · 81 ties ·
+0 below**, every packing re-verified from coordinates in exact rational
+arithmetic at zero tolerance). The solvers and sweep tooling are in
 [`solver-si-v2-20260927/`](solver-si-v2-20260927/README.md).
+
+**Extended portfolio sweep (2026-10-01..05, N = 101..10000):** extending the
+SI-v2 solver portfolio across all 483 Packomania `csqv` sizes above N = 100
+produced **462 strictly-feasible wins** (and **472 wins out of 583 posted sizes**
+across the full N = 1..10000 table) against the **2026-10-05 reference
+snapshot**, each jammed to 3N contacts and verified in exact rational
+arithmetic:
+- [`sota/si-v2-20261001-n101-200/`](sota/si-v2-20261001-n101-200/README.md) (**83 wins** / 100 sizes for N = 101..200)
+- [`sota/si-v2-20261001-n201-300/`](sota/si-v2-20261001-n201-300/README.md) (**97 wins** / 100 sizes for N = 201..300)
+- [`sota/si-v2-20261002-n301-500/`](sota/si-v2-20261002-n301-500/README.md) (**198 wins** / 199 sizes for N = 301..500)
+- [`sota/si-v2-20261002-n501-10000/`](sota/si-v2-20261002-n501-10000/README.md) (**84 wins** / 84 sparse sizes for N = 501..10000)
 
 **Every claimed win is independently re-verifiable from its `.pck` with
 `verify_and_compare.py verify`**; `verify_and_compare.py fetch` refreshes the
@@ -317,8 +328,7 @@ our record; see [Verify](#verify-the-results).)
   - **n54 (headline, 21 wins)** → `sota/sm-radical-v6-n54/`: `pck/csqv<N>.pck`
     (92 packings for N=2..93; N=94..100 have no feasible packing at 250 s, see
     Known issues; 16 dp, Packomania format), `json/out<N>.json` (full float64
-    config + winning seed + budget), `results.csv`, `comparison.md`, and the
-    run's `sweep.log`.
+    config + winning seed + budget), `results.csv`, and `comparison.md`.
   - **n27 (set the N=27 record)** → `sota/sm-radical-v6-n27/`: `pck/csqv<N>.pck`
     (98 packings, no file for N=97), `json/out27.json` (the N=27 full float64
     config with its seed and budget), `results.csv`, `comparison.md`.
@@ -377,12 +387,16 @@ solver-sm-radical-v6-n54/  pipeline.py slp.py packlib.py endgame.py broad.py ...
                run_sweep.py    # its N-sweep driver
 verify_and_compare.py          # fetch LIVE packomania records + independent pck verify + compare -> comparison.md
 sota/          the SOTA comparison, all in one place:
-  packomania/    packomania_csqv.json (refreshable) + history/<dated> snapshots + README
-  sm-radical-v6-n27/  results.csv comparison.md + README; pck/ (no N=97), json/out27.json, chase/
-  sm-radical-v6-n54/  results.csv comparison.md; pck/ json/   # 21 wins vs. 2026-08-10
-  si-v2-20260817/     manifest.json comparison.md; pck/ json/ # 17 wins vs. 2026-08-14
-  si-v2-20260927/     manifest.json comparison.md; pck/ json/ # portfolio sweep vs. 2026-09-27 (auto-updated)
-solver-si-v2-20260927/  solvers/<15 solver.py> scorer/ tools/  # the portfolio + the sweep/publish tooling
+  packomania/                packomania_csqv.json (refreshable) + history/<dated> snapshots + README
+  sm-radical-v6-n27/         results.csv comparison.md + README; pck/ (no N=97), json/out27.json, chase/
+  sm-radical-v6-n54/         results.csv comparison.md + README; pck/ json/   # 21 wins vs. 2026-08-10
+  si-v2-20260817/            manifest.json comparison.md + README; pck/ json/ # 17 wins vs. 2026-08-14
+  si-v2-20260927/            manifest.json comparison.md + README; pck/ json/ # 19 wins / 81 ties for N=1..100 vs. 2026-09-27
+  si-v2-20261001-n101-200/   manifest.json comparison.md + README; pck/ json/ # 83 wins for N=101..200 vs. 2026-10-05
+  si-v2-20261001-n201-300/   manifest.json comparison.md + README; pck/ json/ # 97 wins for N=201..300 vs. 2026-10-05
+  si-v2-20261002-n301-500/   manifest.json comparison.md + README; pck/ json/ # 198 wins for N=301..500 vs. 2026-10-05
+  si-v2-20261002-n501-10000/ manifest.json comparison.md + README; pck/ json/ # 84 wins for N=501..10000 vs. 2026-10-05
+solver-si-v2-20260927/  solvers/<15 solver.py> scorer/ tools/  # the 15-solver portfolio + sweep/publish tooling
 writeup/       README.md + figs   # narrative explainer of the original N=27 result
 reproduce.sh  requirements.txt
 ```

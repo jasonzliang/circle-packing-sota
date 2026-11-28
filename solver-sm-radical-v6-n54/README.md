@@ -5,8 +5,10 @@ self-improvement run than the top-level
 [`solver-sm-radical-v6-n27/`](../solver-sm-radical-v6-n27/). Where
 `solver-sm-radical-v6-n27/` swept N=2..100 and won at **N=27** but
 under-searched at large N (it falls short of the record at, e.g., N=54), this
-solver **beats the Packomania `csqv` best-known exactly there**: **N=54
-(+9.0e-4)** and **N=55 (+2.3e-5)**.
+solver **beats 21 Packomania `csqv` best-known values in the 2026-08-10
+reference snapshot**: **N = 50, 51, 52, 53, 54, 55, 62, 63, 66, 67, 68, 69, 71,
+72, 77, 80, 82, 83, 84, 85, 87** (by margins from +2.3e-5 at N=55 to +2.6e-3 at
+N=51).
 
 ## Provenance
 
@@ -40,21 +42,18 @@ threshold-accepting basin hopping over KKT points. Needs `numpy` + `scipy`
 `pipeline.py` (solver), `slp.py` (SLP-KKT), `packlib.py` (LP radii + core),
 `endgame.py`, `broad.py`, `baseline.py`, `adversary.py`, `split_sweep.py`,
 `walkcurve.py`, `verify.py` (independent feasibility+Σr checker), `solve.py`
-(entrypoint shim). (Solver code only: the record packings live under
-`sota/sm-radical-v6-n54/`.)
+(entrypoint shim), `run_sweep.py` (parallel N-sweep harness emitting `.pck`,
+`.json`, and `results.csv`). (Solver code only: the 92 committed packings and
+21 record beats live under [`../sota/sm-radical-v6-n54/`](../sota/sm-radical-v6-n54/README.md).)
 
-## Status & how it would slot into the comparison
+## Sweep results & comparison
 
-This directory is the **solver only**. A full N-sweep of it (analogous to the
-top-level `reproduce.sh` sweep of `solver-sm-radical-v6-n27/`) has **not** been
-run here yet; when it is, its results/packings belong in a sibling
-`sota/sm-radical-v6-n54/` so both solvers are compared against the same
-`sota/packomania/` records.
-
-**Caveats (do not publish without these):** the N=54/55 beats are feasible at
-zero tolerance in _double precision_; a submission-grade claim wants an
-exact-arithmetic feasibility check (like the root repo's N=27) and a re-verified
-`.pck`. "Best-known" ≠ proven optimum.
+The full N-sweep of this solver across N=2..100 (`run_sweep.py`) and its 21
+record-beating packings against the 2026-08-10 Packomania `csqv` snapshot live
+in [`../sota/sm-radical-v6-n54/`](../sota/sm-radical-v6-n54/README.md) (**21
+wins · 45 ties · 26 below**, of 92 solved sizes N=2..93). See the root
+[`README.md`](../README.md#reproduce-the-21-live-record-beats-n54-solver-the-headline)
+for instructions to verify or re-run the sweep.
 
 ## Algorithm
 
